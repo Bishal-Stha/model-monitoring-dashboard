@@ -11,7 +11,8 @@ A lightweight model monitoring dashboard built for demonstrating structured, pri
 - **Traffic simulator CLI (`backend/simulator.py`)**: generates `normal` or `shifted` batches (always tagged `is_simulated=1`) either directly into SQLite or over HTTP to `/predict`.
 - **Test suite (`tests/`)**: `pytest -q` passes **17 tests** covering PSI stability, percentiles, empty-DB zero safety, privacy byte checks, resilient logging failure handling, malformed errors, and normal vs. shifted drift detection.
 - **React + Vite + Recharts dashboard (`frontend/`)**: clean dark-slate UI with a visible **Simulated traffic** badge, KPI cards (total requests, p50/p95 latency, error rate, color-coded PSI drift status), Recharts time-series and reference-vs-current distribution charts, bucket PSI breakdown table, empty-state handling, one-click Normal/Shifted/Reset controls, and `Asia/Kathmandu` timezone display. `pnpm run build` passes cleanly in **1.25s**.
+- **CI & demo script (`.github/workflows/ci.yml`, `scripts/start_demo.sh`)**: automated backend pytest, frontend build, and markdown-hygiene checks in GitHub Actions, plus a one-command local demo launcher.
 
 ## Next steps
 
-GitHub Actions CI workflow, one-command demo startup script (`scripts/start_demo.sh`), and final README polish with exact measured numbers and honest limitations.
+Final README polish with exact measured normal vs. shifted metrics and honest limitations.
