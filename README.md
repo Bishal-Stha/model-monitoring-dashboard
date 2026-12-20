@@ -9,7 +9,8 @@ A lightweight model monitoring dashboard built for demonstrating structured, pri
 - **Hand-rolled PSI drift & percentiles (`backend/drift.py`)**: implements `sum((cur - ref) * ln(cur / ref))` with epsilon clipping (`eps=1e-4`) and renormalization, plus exact linear-interpolation percentiles (`p50`, `p95`). Thresholds (`< 0.10` stable, `0.10–0.20` moderate, `> 0.20` significant) are documented as heuristic conventions, not laws.
 - **FastAPI service (`backend/main.py`)**: exposes `POST /predict` (with logging wrapped in `try/except` so monitoring failures never break predictions), `GET /health`, `GET /metrics/summary`, `GET /metrics/timeseries`, `GET /metrics/distribution`, `GET /metrics/drift`, `POST /simulate`, and `POST /reset`.
 - **Traffic simulator CLI (`backend/simulator.py`)**: generates `normal` or `shifted` batches (always tagged `is_simulated=1`) either directly into SQLite or over HTTP to `/predict`.
+- **Test suite (`tests/`)**: `pytest -q` passes **17 tests** covering PSI stability and zero-bin handling, hand-computed percentiles vs. NumPy, empty-DB zero safety, privacy byte-level check (raw text never stored), resilient logging failure handling, malformed request error counting, and normal vs. shifted drift detection.
 
 ## Next steps
 
-Backend pytest suite, React + Recharts dashboard frontend, CI workflow, one-command start script, and final measured metrics in README.
+React + Vite + Recharts dashboard frontend, CI workflow, one-command start script, and final measured verification numbers in README.
