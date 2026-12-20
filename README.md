@@ -2,14 +2,12 @@
 
 A lightweight model monitoring dashboard built for demonstrating structured, privacy-aware inference logging, Population Stability Index (PSI) drift detection, simulated traffic replay, and a React + Recharts UI.
 
-## Status
+## What's built so far
 
-Work in progress — scaffolding complete. Upcoming milestones add the SQLite logger, PSI drift module, FastAPI service, traffic simulator, pytest suite, and React dashboard.
+- **Mock RouteOps intent classifier (`backend/model.py`)**: deterministic rule-based classifier returning an intent label (`billing`, `technical_support`, `account_access`, `order_status`, `general`) and confidence score. Explicitly labeled as a lightweight local classifier for monitoring demonstration, not a production ML model.
+- **Privacy-aware SQLite logger (`backend/db.py`)**: stores `prediction_logs` and `reference_profile`. Raw user text is **never** written to disk—only `input_length`, a coarse script hint (`latin`, `devanagari`, `other`), and a truncated SHA-256 hash (`input_hash`).
+- **Hand-rolled PSI drift & percentiles (`backend/drift.py`)**: implements `sum((cur - ref) * ln(cur / ref))` with epsilon clipping and renormalization, plus exact linear-interpolation percentiles (`p50`, `p95`). Thresholds (`< 0.10` stable, `0.10–0.20` moderate, `> 0.20` significant) are documented as heuristic conventions, not laws.
 
-## Privacy note
+## Next steps
 
-Raw user text is never written to the monitoring database. Only input length, a rough script hint (`latin`, `devanagari`, or `other`), and a truncated SHA-256 hash are stored.
-
-## Traffic note
-
-All demo traffic is synthetic and explicitly tagged `is_simulated=1`.
+FastAPI endpoints, traffic simulator CLI, pytest suite, React + Recharts dashboard, CI workflow, and measured verification metrics.
