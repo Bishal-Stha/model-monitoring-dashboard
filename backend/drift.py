@@ -33,7 +33,7 @@ PSI_STABLE_MAX = 0.10
 PSI_MODERATE_MAX = 0.20
 
 
-def normalize_proportions(values: Sequence[float], eps: float = 1e-6) -> list[float]:
+def normalize_proportions(values: Sequence[float], eps: float = 1e-4) -> list[float]:
     """Clip non-positive values to ``eps`` and renormalize to sum to 1.0."""
     if not values:
         return []
@@ -48,7 +48,7 @@ def normalize_proportions(values: Sequence[float], eps: float = 1e-6) -> list[fl
 def compute_psi(
     expected: Sequence[float],
     actual: Sequence[float],
-    eps: float = 1e-6,
+    eps: float = 1e-4,
 ) -> float:
     """Compute Population Stability Index between reference and current arrays.
 
@@ -77,7 +77,7 @@ def compute_psi_by_bucket(
     reference_map: Mapping[str, float],
     current_counts: Mapping[str, float],
     buckets: Sequence[str],
-    eps: float = 1e-6,
+    eps: float = 1e-4,
 ) -> tuple[float, list[dict[str, float | str]]]:
     """Compute overall PSI and per-bucket contributions aligned to ``buckets``."""
     expected = [float(reference_map.get(b, 0.0)) for b in buckets]

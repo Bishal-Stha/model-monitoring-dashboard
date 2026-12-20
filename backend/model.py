@@ -159,7 +159,9 @@ def classify_intent(text: str) -> PredictionResult:
     dominance = best_score / total_hits if total_hits > 0 else 1.0
 
     # Mild base confidence plus match strength and dominance.
-    base = 0.52 + 0.14 * min(best_score, 2.5) + 0.14 * dominance
+    # Single clean keyword hit lands around 0.72 (0.6-0.8 band); multiple aligned
+    # keyword hits climb into 0.86-0.97 (0.8-1.0 band).
+    base = 0.44 + 0.14 * min(best_score, 3.0) + 0.14 * dominance
     if margin == 0.0:
         # Exact tie between two intents lowers confidence sharply.
         base -= 0.24

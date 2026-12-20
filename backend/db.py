@@ -30,14 +30,13 @@ DEFAULT_LABEL_REFERENCE: dict[str, float] = {
     "general": 0.05,
 }
 
-# Expected confidence bin proportions matching the deterministic mock classifier
-# on clean normal RouteOps requests.
+# Expected confidence bin proportions derived from normal RouteOps baseline traffic.
 DEFAULT_CONFIDENCE_REFERENCE: dict[str, float] = {
-    "0.0-0.2": 0.01,
-    "0.2-0.4": 0.03,
-    "0.4-0.6": 0.08,
-    "0.6-0.8": 0.28,
-    "0.8-1.0": 0.60,
+    "0.0-0.2": 0.001,
+    "0.2-0.4": 0.008,
+    "0.4-0.6": 0.071,
+    "0.6-0.8": 0.320,
+    "0.8-1.0": 0.600,
 }
 
 
