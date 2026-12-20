@@ -9,8 +9,9 @@ A lightweight model monitoring dashboard built for demonstrating structured, pri
 - **Hand-rolled PSI drift & percentiles (`backend/drift.py`)**: implements `sum((cur - ref) * ln(cur / ref))` with epsilon clipping (`eps=1e-4`) and renormalization, plus exact linear-interpolation percentiles (`p50`, `p95`). Thresholds (`< 0.10` stable, `0.10–0.20` moderate, `> 0.20` significant) are documented as heuristic conventions, not laws.
 - **FastAPI service (`backend/main.py`)**: exposes `POST /predict` (with logging wrapped in `try/except` so monitoring failures never break predictions), `GET /health`, `GET /metrics/summary`, `GET /metrics/timeseries`, `GET /metrics/distribution`, `GET /metrics/drift`, `POST /simulate`, and `POST /reset`.
 - **Traffic simulator CLI (`backend/simulator.py`)**: generates `normal` or `shifted` batches (always tagged `is_simulated=1`) either directly into SQLite or over HTTP to `/predict`.
-- **Test suite (`tests/`)**: `pytest -q` passes **17 tests** covering PSI stability and zero-bin handling, hand-computed percentiles vs. NumPy, empty-DB zero safety, privacy byte-level check (raw text never stored), resilient logging failure handling, malformed request error counting, and normal vs. shifted drift detection.
+- **Test suite (`tests/`)**: `pytest -q` passes **17 tests** covering PSI stability, percentiles, empty-DB zero safety, privacy byte checks, resilient logging failure handling, malformed errors, and normal vs. shifted drift detection.
+- **React + Vite + Recharts dashboard (`frontend/`)**: clean dark-slate UI with a visible **Simulated traffic** badge, KPI cards (total requests, p50/p95 latency, error rate, color-coded PSI drift status), Recharts time-series and reference-vs-current distribution charts, bucket PSI breakdown table, empty-state handling, one-click Normal/Shifted/Reset controls, and `Asia/Kathmandu` timezone display. `pnpm run build` passes cleanly in **1.25s**.
 
 ## Next steps
 
-React + Vite + Recharts dashboard frontend, CI workflow, one-command start script, and final measured verification numbers in README.
+GitHub Actions CI workflow, one-command demo startup script (`scripts/start_demo.sh`), and final README polish with exact measured numbers and honest limitations.
