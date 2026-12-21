@@ -54,7 +54,18 @@ python3 -m backend.simulator --scenario normal --count 120 --reset
 python3 -m backend.simulator --scenario shifted --count 120 --reset
 ```
 
-See `.env.example` for optional environment variables (`MONITOR_DB_PATH`, `CORS_ORIGINS`, `VITE_API_BASE_URL`).
+See `.env.example` for optional environment variables (`MONITOR_DB_PATH`, `CORS_ORIGINS`, `VITE_API_URL` / `VITE_API_BASE_URL`).
+
+## Deployment
+
+- **Live frontend (Vercel):** https://frontend-kappa-wheat-63.vercel.app
+  - Set `VITE_API_URL` in your Vercel project environment variables to your deployed Render or Railway backend URL (for example, `https://model-monitoring-dashboard-api.onrender.com`), then redeploy so the dashboard connects to the live API instead of `http://localhost:8000`.
+- **Backend on Render (`render.yaml`):**
+  1. Create a new **Blueprint** or **Web Service** on Render connected to this repository (uses `render.yaml`: `pip install -r requirements.txt`, `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`, health check `/health`).
+  2. Set `CORS_ORIGINS` to include your Vercel frontend URL (`https://frontend-kappa-wheat-63.vercel.app`).
+- **Backend on Railway (`railway.toml`):**
+  1. Create a new Railway project from this repository (`railway.toml` configures `uvicorn backend.main:app --host 0.0.0.0 --port $PORT` and `/health`).
+  2. Set `CORS_ORIGINS` to your Vercel frontend URL and `MONITOR_DB_PATH=/tmp/monitoring.db` (or a mounted volume path).
 
 ## Honest limitations
 
