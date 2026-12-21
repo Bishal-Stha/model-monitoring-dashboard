@@ -59,7 +59,8 @@ See `.env.example` for optional environment variables (`MONITOR_DB_PATH`, `CORS_
 ## Deployment
 
 - **Live frontend (Vercel):** https://model-monitoring-dashboard-ui.vercel.app
-  - Set `VITE_API_URL` in your Vercel project environment variables to your deployed Render or Railway backend URL (for example, `https://model-monitoring-dashboard-api.onrender.com`), then redeploy so the dashboard connects to the live API instead of `http://localhost:8000`.
+  - **Browser Demo Mode:** When `VITE_API_URL` is unset on non-localhost deployments (or when a local API is unreachable with `VITE_API_URL` unset), the UI automatically runs in **Demo Mode (Browser Simulation)** (`frontend/src/demoBackend.js`) using client-side PSI math, linear-interpolation `p50`/`p95` percentiles, and `localStorage` persistence—pre-seeding a Normal batch on first load while supporting Simulate Normal, Simulate Shifted, and Reset Logs.
+  - To connect to a live backend instead, set `VITE_API_URL` in your Vercel project environment variables to your deployed Render or Railway backend URL (for example, `https://model-monitoring-dashboard-api.onrender.com`), then redeploy.
 - **Backend on Render (`render.yaml`):**
   1. Create a new **Blueprint** or **Web Service** on Render connected to this repository (uses `render.yaml`: `pip install -r requirements.txt`, `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`, health check `/health`).
   2. Set `CORS_ORIGINS` to include your Vercel frontend URL (`https://model-monitoring-dashboard-ui.vercel.app`).

@@ -15,6 +15,7 @@ import {
 import {
   fetchDashboardData,
   getApiBaseUrl,
+  isDemoMode,
   resetLogs,
   runSimulation,
 } from "./api.js";
@@ -112,18 +113,21 @@ export default function App() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [lastUpdated, setLastUpdated] = useState(null);
+  const [demoMode, setDemoMode] = useState(() => isDemoMode());
 
   const loadAll = useCallback(async (showSpinner = false) => {
     if (showSpinner) setLoading(true);
     setError("");
     try {
       const data = await fetchDashboardData();
+      setDemoMode(isDemoMode());
       setSummary(data.summary || EMPTY_SUMMARY);
       setTimeseries(data.timeseries?.points || []);
       setDistribution(data.distribution || EMPTY_DISTRIBUTION);
       setDrift(data.drift || EMPTY_DRIFT);
       setLastUpdated(new Date());
     } catch (err) {
+      setDemoMode(isDemoMode());
       setError(
         `Could not reach monitoring API at ${getApiBaseUrl()}. Start the FastAPI server and click Refresh. (${err.message})`
       );
@@ -219,6 +223,9 @@ export default function App() {
         <div className="title-group">
           <div className="eyebrow-row">
             <span className="pill badge-sim">Simulated traffic</span>
+            {demoMode && (
+              <span className="pill badge-demo">Demo Mode (Browser Simulation)</span>
+            )}
             <span className="pill badge-neutral">Mock RouteOps classifier</span>
             <span className="pill badge-neutral">Privacy-aware logging</span>
           </div>
@@ -304,10 +311,13 @@ export default function App() {
           </div>
         </article>
 
-        <article className="card kpi-card">
+        <article className="card kpi-card kpi-drift">
           <div className="kpi-label-row">
             <span className="kpi-label">Drift Status (PSI)</span>
-            <span className={`pill ${driftStatus.cls}`}>{driftStatus.label}</span>
+            <span className={`pill status-pill ${driftStatus.cls}`}>
+              <span className="status-dot" aria-hidden="true" />
+              {driftStatus.label}
+            </span>
           </div>
           <div className="kpi-value">{summary.overall_psi.toFixed(4)}</div>
           <div className="kpi-sub">
